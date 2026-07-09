@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 19 cumpleaños · Shingeki no Kyojin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* 🎀 Paleta pastel */
+        :root {
+            --lavanda: #d9b3e6;
+            --rosa: #fadadd;
+            --menta: #c8e6d9;
+            --melocoton: #ffe5d9;
+            --gris-claro: #f5f0f7;
+            --texto-suave: #4a3f5c;
+            --sombra: rgba(200, 160, 220, 0.25);
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #f9f0fa 0%, #fce4ec 100%);
+            color: var(--texto-suave);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 🕊️ alas de la libertad */
+        .wing-logo {
+            display: inline-block;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #c084d8, #e6b0d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 2px 8px rgba(200, 130, 200, 0.3));
+        }
+
+        .wing-logo::before {
+            content: "🕊️ ";
+            font-size: 1.8rem;
+            -webkit-text-fill-color: initial;
+            color: #c084d8;
+        }
+
+        .wing-logo::after {
+            content: " ⚔️";
+            font-size: 1.6rem;
+            -webkit-text-fill-color: initial;
+            color: #e6b0d1;
+        }
+
+        /* tarjetas de mensaje */
+        .msg-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 220, 240, 0.6);
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 8px 24px var(--sombra);
+            transition: all 0.25s ease;
+        }
+
+        .msg-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 14px 32px rgba(200, 150, 220, 0.3);
+        }
+
+        .input-pastel {
+            background: rgba(255, 255, 255, 0.75);
+            border: 2px solid #e8d5f0;
+            border-radius: 60px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .input-pastel:focus {
+            outline: none;
+            border-color: #c084d8;
+            box-shadow: 0 0 0 4px rgba(200, 130, 220, 0.15);
+        }
+
+        .btn-pastel {
+            background: linear-gradient(135deg, #d9b3e6, #f0c4d8);
+            border: none;
+            border-radius: 60px;
+            padding: 0.8rem 2.2rem;
+            font-weight: 700;
+            color: #3d2f4a;
+            box-shadow: 0 6px 16px rgba(200, 140, 200, 0.3);
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .btn-pastel:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 24px rgba(200, 140, 200, 0.45);
+        }
+
+        .btn-pastel:active {
+            transform: scale(0.96);
+        }
+
+        /* scroll bonito */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3e8f7;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4b0e0;
+            border-radius: 20px;
+        }
+
+        /* efecto de muralla */
+        .wall-pattern {
+            background-image: repeating-linear-gradient(45deg, rgba(210, 180, 220, 0.08) 0px, rgba(210, 180, 220, 0.08) 20px, transparent 20px, transparent 40px);
+        }
+
+        .birthday-girl {
+            font-family: 'Cinzel Decorative', serif;
+            background: linear-gradient(135deg, #b38bc9, #e6a8c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(200, 150, 220, 0.3);
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: rgba(255, 220, 240, 0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 0.3rem 1.2rem;
+            border: 2px solid #f0c4d8;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #4a3f5c;
+        }
+
+        /* 🎵 Reproductor de música */
+        .music-player {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            border: 2px solid #f0d4e8;
+            box-shadow: 0 4px 20px rgba(200, 150, 200, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .music-player iframe {
+            border-radius: 30px;
+            max-width: 100%;
+        }
+
+        /* 🌸 Pétalos (contenedor) */
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle at 30% 30%, #ffb7c5, #f8a5c2);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            transform-origin: center;
+            box-shadow: 0 0 8px rgba(255, 180, 200, 0.3);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0.2;
+            }
+        }
+
+        /* responsivo */
+        @media (max-width: 640px) {
+            .birthday-girl {
+                font-size: 2rem;
+            }
+            .wing-logo {
+                font-size: 1.4rem;
+            }
+            .music-player {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.8rem;
+                border-radius: 30px;
+            }
+            .music-player iframe {
+                width: 100%;
+                height: 80px;
+            }
+        }
+
+        /* 📸 Polaroid Gallery Styles */
+        .polaroid-card {
+            background: white;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(220, 200, 230, 0.4);
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            max-width: 200px;
+            width: 100%;
+        }
+        .polaroid-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid #f3eaf5;
+        }
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: #5b4a6b;
+            text-align: center;
+            margin-top: 12px;
+            line-height: 1.15;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-wrap: break-word;
+        }
+        .tilt-1 { transform: rotate(-3deg); }
+        .tilt-2 { transform: rotate(2deg); }
+        .tilt-3 { transform: rotate(-1.5deg); }
+        .tilt-4 { transform: rotate(3deg); }
+        .tilt-5 { transform: rotate(-2deg); }
+
+        .polaroid-card:hover {
+            transform: scale(1.08) rotate(0deg) translateY(-8px);
+            box-shadow: 0 20px 35px rgba(200, 150, 220, 0.45);
+            z-index: 10;
+        }
+
+        /* 🖼️ Lightbox Style */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 30, 50, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 85%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 65vh;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 6px solid white;
+        }
+        .lightbox-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: white;
+            margin-top: 20px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            text-align: center;
+            max-width: 700px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌸 Contenedor de pétalos (fijo) -->
+    <div id="petals-container"></div>
+
+    <!-- 📌 CONTENEDOR PRINCIPAL -->
+    <div class="max-w-6xl mx-auto px-4 py-6 md:py-10 wall-pattern relative">
+
+        <!-- 🎂 ENCABEZADO -->
+        <header class="text-center mb-10 relative">
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <span class="wing-logo text-4xl"></span>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight" style="color: #4a3f5c;">
+                    <span class="birthday-girl">¡19 primaveras!</span>
+                </h1>
+                <span class="wing-logo text-4xl"></span>
+            </div>
+            <p class="text-lg md:text-xl font-semibold text-[#6b5a7a] mt-1 flex items-center justify-center gap-3 flex-wrap">
+                <span class="age-badge">🎂 19 años</span>
+                <span class="text-[#b38bc9]">·</span>
+                <span class="inline-flex items-center gap-1"><i class="fa-regular fa-heart text-[#e6a8c4]"></i> Shingeki no Kyojin</span>
+                <span class="text-[#b38bc9]">·</span>
+                <span class="inline-flex items-center gap-1"><i class="fa-regular fa-star text-[#d9b3e6]"></i> pastel & magia</span>
+            </p>
+            <div class="mt-2 h-1 w-32 mx-auto rounded-full bg-gradient-to-r from-[#d9b3e6] via-[#f0c4d8] to-[#d9b3e6]"></div>
+        </header>
+
+        <!-- 🎵 Elemento de audio HTML5 -->
+        <audio id="bgMusic" src="How deep is your love.mp3" loop></audio>
+
+        <!-- 🎵 Reproductor de música personalizado -->
+        <div class="flex justify-center mb-8">
+            <div class="w-full max-w-2xl bg-white/60 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/40">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    
+                    <!-- Información del tema -->
+                    <div class="flex items-center gap-4 w-full md:w-auto">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#c084d8] to-[#e6b0d1] flex items-center justify-center text-white shadow-lg relative overflow-hidden flex-shrink-0">
+                            <i id="musicDisk" class="fa-solid fa-compact-disc text-3xl animate-spin" style="animation-duration: 4s; animation-play-state: paused;"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#c084d8] block">Reproduciendo</span>
+                            <h3 id="currentTrackTitle" class="text-base font-bold text-[#4a3f5c] truncate">🌸 How Deep Is Your Love</h3>
+                            <p id="currentTrackDesc" class="text-xs text-[#7a6a8a] truncate">Música de fondo</p>
+                        </div>
+                    </div>
+
+                    <!-- Controles principales -->
+                    <div class="flex flex-col items-center gap-2 w-full md:w-auto">
+                        <div class="flex items-center gap-4">
+                            <!-- Pista Anterior -->
+                            <button id="prevTrackBtn" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white hover:text-[#c084d8] text-[#7a6a8a] flex items-center justify-center transition shadow-sm" title="Pista anterior">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <!-- Play/Pause -->
+                            <button id="playPauseBtn" class="w-12 h-12 rounded-full bg-gradient-to-br from-[#c084d8] to-[#e6b0d1] hover:scale-105 active:scale-95 text-white flex items-center justify-center transition shadow-lg text-lg" title="Reproducir / Pausar">
+                                <i id="playIcon" class="fa-solid fa-play ml-0.5"></i>
+                            </button>
+                            <!-- Pista Siguiente -->
+                            <button id="nextTrackBtn" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white hover:text-[#c084d8] text-[#7a6a8a] flex items-center justify-center transition shadow-sm" title="Siguiente pista">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Barra de progreso e indicadores de tiempo -->
+                        <div class="flex items-center gap-2 w-full max-w-xs md:w-56">
+                            <span id="currentTime" class="text-[10px] font-semibold text-[#7a6a8a] w-8 text-right">0:00</span>
+                            <div class="relative flex-1">
+                                <input type="range" id="progressBar" min="0" max="100" value="0" class="w-full h-1.5 rounded-lg appearance-none cursor-pointer bg-[#e8d5f0] accent-[#c084d8] outline-none" />
+                            </div>
+                            <span id="totalDuration" class="text-[10px] font-semibold text-[#7a6a8a] w-8">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Pistas / Control de Volumen -->
+                    <div class="flex flex-row md:flex-col items-center justify-between md:justify-center gap-3 w-full md:w-auto border-t md:border-t-0 md:border-l border-[#d9b3e6]/30 pt-4 md:pt-0 md:pl-6 flex-shrink-0">
+                        <!-- Selector de pistas rápidas -->
+                        <div class="flex flex-wrap gap-1.5 justify-center">
+                            <button id="selectHowDeep" class="px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-[#c084d8] text-white shadow-md">
+                                How Deep Is Your Love
+                            </button>
+                            <button id="selectRetumbar" class="px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-[#e8d5f0] text-[#7a6a8a] hover:bg-[#e0cce8]">
+                                El Retumbar
+                            </button>
+                            <button id="selectSasageyo" class="px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-[#e8d5f0] text-[#7a6a8a] hover:bg-[#e0cce8]">
+                                Sasageyo
+                            </button>
+                        </div>
+
+                        <!-- Volumen -->
+                        <div class="flex items-center gap-2">
+                            <i id="volumeIcon" class="fa-solid fa-volume-high text-xs text-[#7a6a8a]"></i>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7" class="w-20 h-1 rounded-lg appearance-none cursor-pointer bg-[#e8d5f0] accent-[#c084d8] outline-none" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mensaje flotante de autoplay / interacción -->
+                <div id="autoplayHint" class="text-[10px] text-center text-[#9b7fb8] font-medium mt-3 flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-circle-info"></i> Toca cualquier parte de la pantalla para iniciar la música automáticamente 🌸
+                </div>
+            </div>
+        </div>
+
+        <!-- 🌸 NUESTRA GALERÍA DE RECUERDOS -->
+        <section class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-black text-center mb-8 text-[#5b4a6b] tracking-tight relative">
+                <span class="px-4 z-10 relative" style="background: linear-gradient(to right, #f8eff8, #fbf0f4);">🌸 Galería de Recuerdos</span>
+                <div class="absolute left-0 right-0 top-1/2 h-0.5 bg-[#d9b3e6]/30 -z-10"></div>
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 px-2 justify-items-center">
+                <!-- Foto 1 -->
+                <div class="polaroid-card tilt-1" onclick="openLightbox(0)">
+                    <img src="foto1.jpg.jpeg" alt="Guagua de pan" loading="lazy" />
+                    <div class="polaroid-caption">Guagua de pan.</div>
+                </div>
+                <!-- Foto 2 -->
+                <div class="polaroid-card tilt-2" onclick="openLightbox(1)">
+                    <img src="foto2.jpg.jpeg" alt="Fue un día maravilloso" loading="lazy" />
+                    <div class="polaroid-caption">Fue un día maravilloso.</div>
+                </div>
+                <!-- Foto 3 -->
+                <div class="polaroid-card tilt-3" onclick="openLightbox(2)">
+                    <img src="foto3.jpg.jpeg" alt="Gracias por ir a visitar a mis abuelos" loading="lazy" />
+                    <div class="polaroid-caption">Gracias por ir a visitar a mis abuelos, gracias por aparecer en mi vida.</div>
+                </div>
+                <!-- Foto 4 -->
+                <div class="polaroid-card tilt-4" onclick="openLightbox(3)">
+                    <img src="foto4.jpg.jpeg" alt="Mami soy tu vaquero!" loading="lazy" />
+                    <div class="polaroid-caption">Mami soy tu vaquero!</div>
+                </div>
+                <!-- Foto 5 -->
+                <div class="polaroid-card tilt-5" onclick="openLightbox(4)">
+                    <img src="foto5.jpg.jpeg" alt="Gracias por mas de 10 años de amistad" loading="lazy" />
+                    <div class="polaroid-caption">Gracias por mas de 10 años de amistad.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 📝 PANEL DE MENSAJES + FORMULARIO -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- COLUMNA IZQUIERDA: formulario + info -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 shadow-xl shadow-[#d9b3e6]/20 border border-white/30">
+                    <h2 class="text-2xl font-bold flex items-center gap-2 text-[#5b4a6b]">
+                        <i class="fa-regular fa-pen-to-square text-[#c084d8]"></i> Deja tu huella
+                    </h2>
+                    <p class="text-sm text-[#7a6a8a] mt-1">Escribe un mensaje bonito para la cumpleañera ✨</p>
+
+                    <form id="messageForm" class="mt-4 space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#7a6a8a] mb-1">Tu nombre</label>
+                            <input type="text" id="nameInput" class="input-pastel w-full" placeholder="Ej: Mikasa, Eren, Armin..." required />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#7a6a8a] mb-1">Mensaje</label>
+                            <textarea id="msgInput" rows="3" class="input-pastel w-full resize-none" placeholder="Escribe tu deseo, dedicatoria o cita de Shingeki..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-pastel w-full flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i> Enviar mensaje
+                        </button>
+                    </form>
+
+                    <div class="mt-4 text-xs text-[#a08ab0] flex items-center gap-2">
+                        <i class="fa-regular fa-floppy-disk"></i> Los mensajes se guardan solos
+                    </div>
+                </div>
+
+                <!-- contador de mensajes -->
+                <div class="bg-white/50 backdrop-blur-sm rounded-3xl p-4 border border-white/30 text-center">
+                    <span class="text-sm font-semibold text-[#6b5a7a]">💌 Mensajes recibidos</span>
+                    <span id="msgCount" class="block text-3xl font-bold text-[#c084d8]">0</span>
+                </div>
+
+                <!-- mini galería de alas (decoración) con imágenes SVG -->
+                <div class="flex justify-center gap-3 text-4xl opacity-60">
+                    <span title="Alas de la libertad">🕊️</span>
+                    <span title="Muralla">🏰</span>
+                    <span title="Espada">⚔️</span>
+                    <span title="Sakura">🌸</span>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: muro de mensajes -->
+            <div class="lg:col-span-2">
+                <div class="bg-white/40 backdrop-blur-sm rounded-3xl p-6 shadow-inner shadow-[#d9b3e6]/10 border border-white/40 min-h-[400px]">
+                    <h2 class="text-xl font-bold flex items-center gap-2 text-[#5b4a6b] mb-4">
+                        <i class="fa-regular fa-comment-dots text-[#e6b0d1]"></i> Muro de los deseos
+                    </h2>
+                    <div id="messagesContainer" class="space-y-4 max-h-[520px] overflow-y-auto pr-2">
+                        <!-- los mensajes se inyectan aquí desde JS -->
+                        <p class="text-center text-[#a08ab0] text-sm italic py-8" id="emptyPlaceholder">
+                            <i class="fa-regular fa-face-smile-wink"></i> Aún no hay mensajes… sé la primera en escribir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🏰 PIE DE PÁGINA (estilo muralla) -->
+        <footer class="mt-12 text-center text-sm text-[#a08ab0] border-t border-[#d9b3e6]/30 pt-6">
+            <div class="flex flex-wrap justify-center gap-4 items-center">
+                <span>🕊️ <span class="font-semibold text-[#6b5a7a]">Shingeki no Kyojin</span> · 19 cumpleaños</span>
+                <span class="w-px h-6 bg-[#d9b3e6]/40"></span>
+                <span><i class="fa-regular fa-heart text-[#e6a8c4]"></i> hecho con amor pastel</span>
+                <span class="w-px h-6 bg-[#d9b3e6]/40"></span>
+                <span>🌸 <span class="text-[#b38bc9]">#Sasageyo</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 🖼️ VISOR DE IMÁGENES (LIGHTBOX) -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+        <button class="absolute top-4 right-4 text-white text-3xl font-bold bg-black/40 hover:bg-black/60 w-12 h-12 rounded-full flex items-center justify-center transition" onclick="closeLightbox()">&times;</button>
+        
+        <!-- Flecha Izquierda -->
+        <button class="absolute left-4 text-white text-4xl hover:text-pink-200 transition bg-black/20 hover:bg-black/40 w-12 h-12 rounded-full flex items-center justify-center" onclick="prevImage(event)">&#10094;</button>
+        
+        <div class="lightbox-content">
+            <img id="lightboxImg" class="lightbox-img animate-scale-up" src="" alt="Ampliada" />
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+        </div>
+        
+        <!-- Flecha Derecha -->
+        <button class="absolute right-4 text-white text-4xl hover:text-pink-200 transition bg-black/20 hover:bg-black/40 w-12 h-12 rounded-full flex items-center justify-center" onclick="nextImage(event)">&#10095;</button>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // 📦 Clave para localStorage
+            const STORAGE_KEY = 'shingeki_messages_19';
+
+            // 📋 Estado inicial (mensajes de ejemplo)
+            const defaultMessages = [
+                { name: '🌸 Mikasa', text: 'Feliz cumpleaños, te protegeré siempre. Tú eres mi familia.' },
+                { name: '⚔️ Eren', text: '¡Lucha! Este día es tuyo. Que la libertad te acompañe.' },
+                { name: '🕊️ Armin', text: 'El mundo es hermoso porque existe gente como tú. ¡19 años!' }
+            ];
+
+            // 🧠 Cargar mensajes desde localStorage o inicializar
+            function loadMessages() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    if (stored) {
+                        const parsed = JSON.parse(stored);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            return parsed;
+                        }
+                    }
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultMessages));
+                    return defaultMessages;
+                } catch (e) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultMessages));
+                    return defaultMessages;
+                }
+            }
+
+            // 💾 Guardar mensajes
+            function saveMessages(messages) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+            }
+
+            // 🖌️ Renderizar mensajes
+            function renderMessages() {
+                const messages = loadMessages();
+                const container = document.getElementById('messagesContainer');
+                const placeholder = document.getElementById('emptyPlaceholder');
+                const countSpan = document.getElementById('msgCount');
+
+                countSpan.textContent = messages.length;
+                container.innerHTML = '';
+
+                if (messages.length === 0) {
+                    container.appendChild(placeholder);
+                    return;
+                }
+
+                const reversed = [...messages].reverse();
+                reversed.forEach((msg, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'msg-card animate-fade-in-up';
+                    card.style.animationDelay = `${index * 0.06}s`;
+
+                    const safeName = escapeHtml(msg.name || 'Anónimo');
+                    const safeText = escapeHtml(msg.text || '');
+
+                    card.innerHTML = `
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#d9b3e6] to-[#f0c4d8] flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
+                                ${safeName.charAt(0).toUpperCase()}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-[#4a3f5c] text-sm">${safeName}</p>
+                                <p class="text-[#5b4a6b] text-sm leading-relaxed break-words">${safeText}</p>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // 🛡️ Escapar HTML
+            function escapeHtml(unsafe) {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            // ✨ Agregar mensaje
+            function addMessage(name, text) {
+                if (!name.trim() || !text.trim()) {
+                    alert('Por favor, escribe tu nombre y un mensaje 💌');
+                    return false;
+                }
+                const messages = loadMessages();
+                messages.push({ name: name.trim(), text: text.trim() });
+                saveMessages(messages);
+                renderMessages();
+                return true;
+            }
+
+            // 🎀 Manejar envío
+            document.getElementById('messageForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nameInput = document.getElementById('nameInput');
+                const msgInput = document.getElementById('msgInput');
+                const success = addMessage(nameInput.value, msgInput.value);
+                if (success) {
+                    nameInput.value = '';
+                    msgInput.value = '';
+                    document.querySelector('.lg\\:col-span-2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+
+            // 🌸 Crear pétalos
+            function createPetals() {
+                const container = document.getElementById('petals-container');
+                const petalCount = 35;
+                for (let i = 0; i < petalCount; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    const size = 12 + Math.random() * 16;
+                    petal.style.width = size + 'px';
+                    petal.style.height = size * 0.8 + 'px';
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.animationDuration = 8 + Math.random() * 12 + 's';
+                    petal.style.animationDelay = Math.random() * 15 + 's';
+                    petal.style.opacity = 0.4 + Math.random() * 0.5;
+                    petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    // variar colores pastel
+                    const hue = 330 + Math.random() * 30; // rosas
+                    petal.style.background = `radial-gradient(circle at 30% 30%, hsl(${hue}, 80%, 85%), hsl(${hue}, 70%, 75%))`;
+                    container.appendChild(petal);
+                }
+            }
+
+            // 🎵 Elementos de Audio y Lógica
+            const audio = document.getElementById('bgMusic');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const playIcon = document.getElementById('playIcon');
+            const progressBar = document.getElementById('progressBar');
+            const currentTimeSpan = document.getElementById('currentTime');
+            const totalDurationSpan = document.getElementById('totalDuration');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const volumeIcon = document.getElementById('volumeIcon');
+            const musicDisk = document.getElementById('musicDisk');
+            const autoplayHint = document.getElementById('autoplayHint');
+            
+            const currentTrackTitle = document.getElementById('currentTrackTitle');
+            const currentTrackDesc = document.getElementById('currentTrackDesc');
+            
+            const btnHowDeep = document.getElementById('selectHowDeep');
+            const btnRetumbar = document.getElementById('selectRetumbar');
+            const btnSasageyo = document.getElementById('selectSasageyo');
+            
+            const songs = [
+                { title: '🌸 How Deep Is Your Love', desc: 'Música de fondo', src: 'How deep is your love.mp3' },
+                { title: '⚔️ El Retumbar', desc: 'The Rumbling - SiM', src: 'Retumbar.mp3' },
+                { title: '🕊️ Sasageyo', desc: 'Shingeki no Kyojin Theme', src: 'Sasageyo.mp3' }
+            ];
+            let currentSongIndex = 0;
+            let audioPlayed = false;
+
+            // Cargar datos de la canción
+            function loadSong(index) {
+                currentSongIndex = index;
+                const song = songs[index];
+                audio.src = song.src;
+                currentTrackTitle.textContent = song.title;
+                currentTrackDesc.textContent = song.desc;
+                
+                const activeClass = "px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-[#c084d8] text-white shadow-md";
+                const inactiveClass = "px-2.5 py-1 rounded-full text-[10px] font-bold transition-all bg-[#e8d5f0] text-[#7a6a8a] hover:bg-[#e0cce8]";
+                
+                btnHowDeep.className = (index === 0) ? activeClass : inactiveClass;
+                btnRetumbar.className = (index === 1) ? activeClass : inactiveClass;
+                btnSasageyo.className = (index === 2) ? activeClass : inactiveClass;
+                
+                // Si ya había empezado a reproducirse, iniciar automáticamente
+                if (audioPlayed) {
+                    audio.play().then(() => {
+                        updatePlayState(true);
+                    }).catch(err => console.log(err));
+                } else {
+                    updatePlayState(false);
+                }
+            }
+
+            function updatePlayState(isPlaying) {
+                if (isPlaying) {
+                    playIcon.className = "fa-solid fa-pause";
+                    musicDisk.style.animationPlayState = "running";
+                } else {
+                    playIcon.className = "fa-solid fa-play ml-0.5";
+                    musicDisk.style.animationPlayState = "paused";
+                }
+            }
+
+            // Intentar reproducir música al hacer click o presionar teclas (autoplay workaround)
+            function startAutoplay() {
+                if (audioPlayed) return;
+                audio.play()
+                    .then(() => {
+                        audioPlayed = true;
+                        updatePlayState(true);
+                        autoplayHint.classList.add('hidden');
+                        // Remover eventos una vez que se inicia
+                        document.removeEventListener('click', startAutoplay);
+                        document.removeEventListener('keydown', startAutoplay);
+                    })
+                    .catch((err) => {
+                        console.log("Autoplay bloqueado esperando interacción del usuario.");
+                    });
+            }
+
+            document.addEventListener('click', startAutoplay);
+            document.addEventListener('keydown', startAutoplay);
+
+            playPauseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                audioPlayed = true;
+                autoplayHint.classList.add('hidden');
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        updatePlayState(true);
+                    });
+                } else {
+                    audio.pause();
+                    updatePlayState(false);
+                }
+            });
+
+            btnHowDeep.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentSongIndex !== 0) {
+                    loadSong(0);
+                }
+            });
+
+            btnRetumbar.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentSongIndex !== 1) {
+                    loadSong(1);
+                }
+            });
+
+            btnSasageyo.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentSongIndex !== 2) {
+                    loadSong(2);
+                }
+            });
+
+            document.getElementById('prevTrackBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                let prev = currentSongIndex - 1;
+                if (prev < 0) prev = songs.length - 1;
+                loadSong(prev);
+            });
+            
+            document.getElementById('nextTrackBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                let next = currentSongIndex + 1;
+                if (next >= songs.length) next = 0;
+                loadSong(next);
+            });
+
+            // Progreso
+            audio.addEventListener('timeupdate', () => {
+                if (!isNaN(audio.duration)) {
+                    const percent = (audio.currentTime / audio.duration) * 100;
+                    progressBar.value = percent;
+                    currentTimeSpan.textContent = formatTime(audio.currentTime);
+                }
+            });
+
+            audio.addEventListener('loadedmetadata', () => {
+                totalDurationSpan.textContent = formatTime(audio.duration);
+            });
+
+            progressBar.addEventListener('input', () => {
+                if (!isNaN(audio.duration)) {
+                    const time = (progressBar.value / 100) * audio.duration;
+                    audio.currentTime = time;
+                }
+            });
+
+            // Volumen
+            volumeSlider.addEventListener('input', () => {
+                audio.volume = volumeSlider.value;
+                updateVolumeIcon(volumeSlider.value);
+            });
+
+            function updateVolumeIcon(val) {
+                if (val == 0) {
+                    volumeIcon.className = "fa-solid fa-volume-xmark text-xs text-[#7a6a8a]";
+                } else if (val < 0.4) {
+                    volumeIcon.className = "fa-solid fa-volume-off text-xs text-[#7a6a8a]";
+                } else if (val < 0.7) {
+                    volumeIcon.className = "fa-solid fa-volume-low text-xs text-[#7a6a8a]";
+                } else {
+                    volumeIcon.className = "fa-solid fa-volume-high text-xs text-[#7a6a8a]";
+                }
+            }
+
+            function formatTime(secs) {
+                const min = Math.floor(secs / 60);
+                const sec = Math.floor(secs % 60);
+                return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+            }
+
+            // 🖼️ Galería y Lightbox
+            const galleryImages = [
+                { src: 'foto1.jpg.jpeg', caption: 'Guagua de pan.' },
+                { src: 'foto2.jpg.jpeg', caption: 'Fue un día maravilloso.' },
+                { src: 'foto3.jpg.jpeg', caption: 'Gracias por ir a visitar a mis abuelos, gracias por aparecer en mi vida.' },
+                { src: 'foto4.jpg.jpeg', caption: 'Mami soy tu vaquero!' },
+                { src: 'foto5.jpg.jpeg', caption: 'Gracias por mas de 10 años de amistad.' }
+            ];
+            let activeImageIndex = 0;
+
+            window.openLightbox = function(index) {
+                activeImageIndex = index;
+                const lightbox = document.getElementById('lightbox');
+                const img = document.getElementById('lightboxImg');
+                const caption = document.getElementById('lightboxCaption');
+                
+                img.src = galleryImages[index].src;
+                caption.textContent = galleryImages[index].caption;
+                
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeLightbox = function() {
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+
+            window.closeLightboxOnBg = function(e) {
+                if (e.target.id === 'lightbox') {
+                    closeLightbox();
+                }
+            };
+
+            window.prevImage = function(e) {
+                if (e) e.stopPropagation();
+                let prev = activeImageIndex - 1;
+                if (prev < 0) prev = galleryImages.length - 1;
+                openLightbox(prev);
+            };
+
+            window.nextImage = function(e) {
+                if (e) e.stopPropagation();
+                let next = activeImageIndex + 1;
+                if (next >= galleryImages.length) next = 0;
+                openLightbox(next);
+            };
+
+            document.addEventListener('keydown', (e) => {
+                const lightbox = document.getElementById('lightbox');
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowLeft') prevImage();
+                    if (e.key === 'ArrowRight') nextImage();
+                }
+            });
+
+            // Inicializar
+            renderMessages();
+            createPetals();
+            audio.volume = volumeSlider.value;
+
+            console.log('🕊️ ¡Feliz cumpleaños! Que tu libertad sea eterna.');
+        })();
+    </script>
+
+    <!-- ✨ animación de entrada sutil y lightbox -->
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+        
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .animate-scale-up {
+            animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+
+</body>
+</html>
